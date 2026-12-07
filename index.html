@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healix · Leaf Health — Licensed Dispensary &amp; Wellness Care</title>
+  <meta name="description" content="GPP-certified online pharmacy offering verified prescription fulfillment, clinical dermo-cosmetics, daily supplements, and pharmacist consultations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+</head>
+<body>
+  <!-- Clinical Trust Strip -->
+  <div class="top-notice">
+    <div class="container top-notice-inner">
+      <span><strong>GPP Certified Dispensary #0491</strong> · Same-day cold-chain courier &amp; licensed pharmacist counseling (07:30 – 22:00)</span>
+      <div class="top-notice-links">
+        <a href="contact.html#prescription-upload">Upload Prescription (Rx)</a>
+        <a href="tel:+842855501928">Pharmacist Desk: +84 28 5550 1928</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Liquid Glass Navbar -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Main Navigation">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <span>
+            Healix
+            <span class="brand-sub">Leaf Health</span>
+          </span>
+        </a>
+
+        <ul class="nav-links" id="primaryNavLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="#catalog">Dispensary</a></li>
+          <li><a href="contact.html">Contact &amp; Rx</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="cart.html" class="cart-pill" aria-label="Open My Cart">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+            <span>My Cart</span>
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+          <span id="navAuthSlot">
+            <a href="login.html" class="btn btn-primary btn-sm">Sign In</a>
+          </span>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Split Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="glass-panel hero-shell">
+          <div>
+            <h1 class="hero-title">Modern pharmacy care, guided by real clinicians.</h1>
+            <p class="hero-lead">
+              Order authentic prescription refills, European dermo-cosmetics, daily micronutrients, and validated diagnostic monitors—reviewed by licensed pharmacists before dispatch.
+            </p>
+
+            <form class="hero-search-bar" id="heroSearchForm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input type="search" id="heroSearchInput" placeholder="Search medicine, active ingredient, or brand (e.g. Omega-3, CeraVe, Omron)..." aria-label="Search dispensary catalog">
+              <button type="submit" class="btn btn-primary btn-sm">Search</button>
+            </form>
+
+            <div class="hero-cta-row">
+              <a href="#catalog" class="btn btn-primary">Browse 49+ Medications</a>
+              <button type="button" class="btn btn-glass" onclick="PureCareApp.openRxModal()">Upload Prescription (Rx)</button>
+            </div>
+
+            <div class="hero-metrics">
+              <div>
+                <span class="metric-value">49 Curated</span>
+                <span class="metric-label">GPP-verified clinical SKUs</span>
+              </div>
+              <div>
+                <span class="metric-value">15 min</span>
+                <span class="metric-label">Avg. pharmacist Rx review</span>
+              </div>
+              <div>
+                <span class="metric-value">2–4 hrs</span>
+                <span class="metric-label">Metro temperature delivery</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-media-frame">
+            <img src="./assets/images/hero-pharmacy.jpg" alt="Healix Leaf Health sunlit clinical pharmacy consultation counter">
+            <div class="hero-floating-card">
+              <div>
+                <strong>Need dosage guidance?</strong>
+                <span>Licensed clinical pharmacists online now</span>
+              </div>
+              <a href="contact.html" class="btn btn-emerald btn-sm">Ask Pharmacist</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinical Service Strip -->
+    <section class="container">
+      <div class="service-strip">
+        <div class="glass-card service-tile">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Verified Provenance</h3>
+            <p>Direct distributor sourcing from GSK, AstraZeneca, Sanofi, La Roche-Posay &amp; Blackmores.</p>
+          </div>
+        </div>
+
+        <div class="glass-card service-tile">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Safe Rx Screening</h3>
+            <p>Prescription medications are screened for drug interactions prior to courier handover.</p>
+          </div>
+        </div>
+
+        <div class="glass-card service-tile">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Express Cold-Chain</h3>
+            <p>Free metro courier shipping on orders over 500,000 VND with insulated packaging.</p>
+          </div>
+        </div>
+
+        <div class="glass-card service-tile">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3>1-on-1 Follow-Up</h3>
+            <p>Post-dispensing support from specialist chronic-care and dermo-cosmetic pharmacists.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Searchable Dispensary Catalog -->
+    <section class="section-block" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Dispensary &amp; Wellness Catalog</h2>
+            <p id="catalogCountLabel">Loading verified pharmacy inventory...</p>
+          </div>
+          <a href="cart.html" class="btn btn-glass btn-sm">Proceed to My Cart</a>
+        </div>
+
+        <div class="glass-panel catalog-toolbar">
+          <div class="catalog-filters-row" id="categoryFilterRow" role="tablist" aria-label="Product Categories"></div>
+
+          <div class="catalog-search-row">
+            <input type="search" id="catalogSearchInput" class="input-glass catalog-search-box" placeholder="Filter by product name, SKU (e.g. TH11405), or active ingredient..." aria-label="Filter catalog">
+
+            <div class="catalog-meta-controls">
+              <select id="rxFilterSelect" class="input-glass" aria-label="Filter by dispensing type">
+                <option value="all">All Dispensing Types</option>
+                <option value="otc">OTC &amp; Wellness Only</option>
+                <option value="rx">Prescription (Rx) Only</option>
+              </select>
+
+              <select id="sortSelect" class="input-glass" aria-label="Sort products">
+                <option value="featured">Sort: Clinical Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div id="catalogShowAllWrap" style="text-align:center; margin-top:28px; display:none;">
+          <button type="button" id="toggleShowAllBtn" class="btn btn-glass">View All Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Prescription Fulfillment Banner -->
+    <section class="section-block">
+      <div class="container">
+        <div class="glass-panel rx-banner">
+          <div>
+            <h2 style="margin:0 0 10px; font-size:clamp(1.45rem, 2.4vw, 2rem);">Refill chronic therapy without clinic queues.</h2>
+            <p style="margin:0; color:var(--ink-secondary);">
+              Need maintenance inhalers, anticoagulants, diabetes regimens, or short-course antibiotics? Submit your clinic prescription reference for pharmacist verification.
+            </p>
+            <div class="rx-steps">
+              <div class="rx-step-box">
+                <span class="rx-step-num">1</span>
+                <strong style="display:block; font-size:0.9rem;">Submit Rx Details</strong>
+                <small style="color:var(--ink-muted);">Upload reference ID or doctor note securely.</small>
+              </div>
+              <div class="rx-step-box">
+                <span class="rx-step-num">2</span>
+                <strong style="display:block; font-size:0.9rem;">Pharmacist Audit</strong>
+                <small style="color:var(--ink-muted);">Interaction &amp; dosage check in 15 mins.</small>
+              </div>
+              <div class="rx-step-box">
+                <span class="rx-step-num">3</span>
+                <strong style="display:block; font-size:0.9rem;">Sealed Delivery</strong>
+                <small style="color:var(--ink-muted);">Discreet sealed dispatch with dosing card.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="rx-upload-drop">
+            <h3 style="margin:0 0 8px;">Quick Prescription Desk</h3>
+            <p style="margin:0 0 18px; font-size:0.9rem; color:var(--ink-muted);">
+              Have a prescription from your physician? Submit it now or speak with our pharmacist team.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <button type="button" class="btn btn-primary" onclick="PureCareApp.openRxModal()">Submit Prescription Now</button>
+              <a href="contact.html" class="btn btn-glass">Speak with Clinical Desk</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+    <div class="glass-panel modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close product preview">&times;</button>
+      <div style="display:grid; grid-template-columns: 180px 1fr; gap:20px; align-items:start;">
+        <div class="product-thumb" style="height:180px; margin:0; cursor:default;">
+          <img id="modalProductImg" alt="">
+        </div>
+        <div>
+          <span class="product-category" id="modalProductCategory"></span>
+          <h3 id="modalProductName" style="margin:4px 0 6px;"></h3>
+          <small id="modalProductCode" style="color:var(--ink-muted); display:block; margin-bottom:10px;"></small>
+          <p id="modalProductSummary" style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-secondary);"></p>
+          <table class="meta-table" style="margin-bottom:14px;">
+            <tbody>
+              <tr>
+                <th>Active Ingredient</th>
+                <td id="modalProductActive"></td>
+              </tr>
+              <tr>
+                <th>Form &amp; Pack</th>
+                <td id="modalProductDosage"></td>
+              </tr>
+              <tr>
+                <th>Dispensary Stock</th>
+                <td id="modalProductStock"></td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="modalRxNotice" class="form-alert error" style="margin-bottom:12px;">
+            <strong>Prescription Required:</strong> A licensed pharmacist will verify your clinic prescription before dispatch.
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+            <strong id="modalProductPrice" style="font-size:1.08rem;"></strong>
+            <button type="button" id="modalActionBtn" class="btn btn-primary">Add to My Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Digital Prescription Modal -->
+  <div class="modal-backdrop" id="rxModal" role="dialog" aria-modal="true" aria-labelledby="rxModalTitle">
+    <div class="glass-panel modal-dialog">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      <h2 id="rxModalTitle" style="margin:0 0 6px;">Submit Prescription for Pharmacist Review</h2>
+      <p style="margin:0 0 18px; color:var(--ink-muted); font-size:0.9rem;">
+        Enter your contact details and clinic prescription reference. Saved safely to your patient profile.
+      </p>
+      <form id="rxModalForm">
+        <div class="form-group">
+          <label for="rxPatientName">Patient Full Name</label>
+          <input type="text" id="rxPatientName" class="form-control" required placeholder="e.g. Hannah Nguyen">
+        </div>
+        <div class="form-group">
+          <label for="rxPatientPhone">Mobile Number</label>
+          <input type="tel" id="rxPatientPhone" class="form-control" required placeholder="e.g. +84 901 234 567">
+        </div>
+        <div class="form-group">
+          <label for="rxCodeInput">Hospital / Clinic Rx Code or Doctor Name</label>
+          <input type="text" id="rxCodeInput" class="form-control" placeholder="e.g. FV-RX-2026-884 or Dr. Minh">
+        </div>
+        <div class="form-group">
+          <label for="rxMedicationNote">Medications Requested &amp; Notes</label>
+          <textarea id="rxMedicationNote" rows="3" class="form-control" placeholder="List prescription items or allergies..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send to Licensed Pharmacist</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Clean Clinical Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand" style="margin-bottom:10px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </span>
+            <span>Healix <span class="brand-sub">Leaf Health</span></span>
+          </a>
+          <p style="font-size:0.86rem; color:var(--ink-muted); margin:8px 0 0;">
+            Licensed retail and tele-pharmacy operating under Good Pharmacy Practice (GPP) standards.
+            All prescription products require valid clinical verification prior to fulfillment.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Patient Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home &amp; Landing</a></li>
+            <li><a href="index.html#catalog">Product Catalog</a></li>
+            <li><a href="cart.html">My Cart &amp; Checkout</a></li>
+            <li><a href="contact.html">Contact &amp; Pharmacist Desk</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Patient Account</h4>
+          <ul>
+            <li><a href="login.html">Patient Sign In</a></li>
+            <li><a href="register.html">Create Patient Account</a></li>
+            <li><a href="profile.html">My Health Profile &amp; Orders</a></li>
+            <li><a href="contact.html#prescription-upload">Prescription Verification</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Flagship Dispensary</h4>
+          <ul>
+            <li>120 Nguyen Van Linh, District 7, HCMC</li>
+            <li>Open Daily: 07:30 – 22:00</li>
+            <li>Clinical Desk: +84 28 5550 1928</li>
+            <li>Email: care@healixleaf.pharmacy</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Healix · Leaf Health. GPP Certificate #0491.</span>
+        <span>Medical Disclaimer: Always consult your physician or pharmacist before starting prescription therapy.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/products-data.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/catalog.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Sign In — Healix · Leaf Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Main Navigation">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <span>Healix <span class="brand-sub">Leaf Health</span></span>
+        </a>
+        <ul class="nav-links" id="primaryNavLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#catalog">Dispensary</a></li>
+          <li><a href="contact.html">Contact &amp; Rx</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="cart.html" class="cart-pill" aria-label="Open My Cart">
+            <span>My Cart</span>
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+          <span id="navAuthSlot"><a href="login.html" class="btn btn-primary btn-sm">Sign In</a></span>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="glass-panel auth-wrap">
+      <h1 style="margin:0 0 6px; font-size:1.75rem;">Sign In to Healix</h1>
+      <p style="margin:0 0 22px; color:var(--ink-muted); font-size:0.93rem;">
+        Access saved prescriptions, allergy notes, and refill history.
+      </p>
+
+      <div id="loginAlert" class="form-alert" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="form-control" placeholder="patient@healixleaf.pharmacy" required autocomplete="email">
+          <span class="field-error" id="errLoginEmail"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="form-control" placeholder="Minimum 6 characters" required autocomplete="current-password">
+          <span class="field-error" id="errLoginPassword"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-bottom:12px;">Sign In</button>
+        <button type="button" id="fillDemoAccountBtn" class="btn btn-glass" style="width:100%;">
+          Fill Demo Patient Credentials
+        </button>
+      </form>
+
+      <p style="text-align:center; margin:20px 0 0; font-size:0.9rem; color:var(--ink-muted);">
+        New patient? <a href="register.html" style="color:var(--accent); font-weight:600;">Create a patient account</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 Healix · Leaf Health</span>
+      <span>Client-side JavaScript form validation active on all patient forms.</span>
+    </div>
+  </footer>
+
+  <script src="./js/products-data.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+</html>

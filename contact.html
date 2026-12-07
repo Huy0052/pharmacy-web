@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Pharmacist Consultation — Healix · Leaf Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Main Navigation">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <span>Healix <span class="brand-sub">Leaf Health</span></span>
+        </a>
+        <ul class="nav-links" id="primaryNavLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#catalog">Dispensary</a></li>
+          <li><a href="contact.html" class="active">Contact &amp; Rx</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="cart.html" class="cart-pill" aria-label="Open My Cart">
+            <span>My Cart</span>
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+          <span id="navAuthSlot"><a href="login.html" class="btn btn-primary btn-sm">Sign In</a></span>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <div class="glass-panel page-banner-card">
+        <div>
+          <h1>Pharmacist Consultation &amp; Dispensary Branches</h1>
+          <p>Speak directly with our licensed PharmD team for dosage guidance, interaction screening, or prescription verification.</p>
+        </div>
+        <a href="tel:+842855501928" class="btn btn-emerald btn-sm">Call Desk: +84 28 5550 1928</a>
+      </div>
+    </section>
+
+    <div class="contact-layout" id="prescription-upload">
+      <!-- Left: Dispensary Locations & Clinical Info -->
+      <div style="display:grid; gap:20px;">
+        <div class="glass-panel" style="padding:26px;">
+          <h2 style="margin:0 0 12px; font-size:1.25rem;">Dispensary Locations</h2>
+          <div style="display:grid; gap:16px;">
+            <div class="glass-card" style="padding:16px;">
+              <span class="badge badge-otc" style="margin-bottom:6px;">Flagship Dispensary</span>
+              <h3 style="margin:0 0 4px; font-size:1rem;">Healix District 7 Clinical Hub</h3>
+              <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">
+                120 Nguyen Van Linh, Tan Phong Ward, District 7, Ho Chi Minh City<br>
+                Hours: Mon–Sun · 07:30 – 22:00 · Cold-chain storage available
+              </p>
+            </div>
+            <div class="glass-card" style="padding:16px;">
+              <span class="badge badge-tag" style="margin-bottom:6px;">Express Counter</span>
+              <h3 style="margin:0 0 4px; font-size:1rem;">Healix Thao Dien Wellness Pharmacy</h3>
+              <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">
+                48 Xuan Thuy, Thao Dien, Thu Duc City<br>
+                Hours: Mon–Sun · 08:00 – 21:30 · Bilingual PharmD counseling
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel" style="padding:26px;">
+          <h3 style="margin:0 0 8px;">Emergency Clinical Notice</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">
+            Healix Leaf Health tele-pharmacy counseling supports medication adherence and OTC guidance. For acute chest pain, anaphylaxis, or poisoning emergencies, please dial <strong>115</strong> immediately or visit the nearest hospital emergency department.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Validated Contact / Pharmacist Consultation Form -->
+      <section class="glass-panel" style="padding:28px;">
+        <h2 style="margin:0 0 6px; font-size:1.3rem;">Send Inquiry or Prescription Request</h2>
+        <p style="margin:0 0 18px; color:var(--ink-muted); font-size:0.9rem;">
+          Validated on submit — average pharmacist response time is under 30 minutes during operating hours.
+        </p>
+
+        <div id="contactAlert" class="form-alert" role="alert"></div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="contactName">Your Full Name *</label>
+              <input type="text" id="contactName" class="form-control" placeholder="e.g. Hannah Nguyen" required>
+              <span class="field-error" id="errContactName"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactPhone">Phone Number *</label>
+              <input type="tel" id="contactPhone" class="form-control" placeholder="+84 901 234 567" required>
+              <span class="field-error" id="errContactPhone"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail">Email Address *</label>
+            <input type="email" id="contactEmail" class="form-control" placeholder="name@example.com" required>
+            <span class="field-error" id="errContactEmail"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contactTopic">Consultation Topic</label>
+            <select id="contactTopic" class="form-control">
+              <option value="prescription">Prescription Verification (Rx)</option>
+              <option value="interactions">Drug Interaction &amp; Dosage Check</option>
+              <option value="skincare">Dermo-Cosmetics &amp; Sensitive Skin Advice</option>
+              <option value="devices">Blood Pressure / Glucose Meter Calibration</option>
+              <option value="delivery">Courier &amp; Order Status</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage">Symptoms, Medication Name, or Prescription Reference *</label>
+            <textarea id="contactMessage" rows="4" class="form-control" placeholder="Include medication name, clinic Rx number, or symptoms (min 12 characters)..." required></textarea>
+            <span class="field-error" id="errContactMessage"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit to Clinical Pharmacist</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 Healix · Leaf Health · GPP Certificate #0491</span>
+      <span>Care Email: care@healixleaf.pharmacy</span>
+    </div>
+  </footer>
+
+  <script src="./js/products-data.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/cart.js"></script>
+  <script src="./js/auth.js"></script>
+</body>
+</html>

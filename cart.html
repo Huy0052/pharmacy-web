@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Cart &amp; Checkout — Healix · Leaf Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav-shell" aria-label="Main Navigation">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+          </span>
+          <span>Healix <span class="brand-sub">Leaf Health</span></span>
+        </a>
+        <ul class="nav-links" id="primaryNavLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#catalog">Dispensary</a></li>
+          <li><a href="contact.html">Contact &amp; Rx</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="cart.html" class="cart-pill" aria-current="page" style="border-color:var(--accent); color:var(--accent);">
+            <span>My Cart</span>
+            <span class="cart-badge" data-cart-count>0</span>
+          </a>
+          <span id="navAuthSlot"><a href="login.html" class="btn btn-primary btn-sm">Sign In</a></span>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuToggle" aria-label="Toggle Menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <div class="glass-panel page-banner-card">
+        <div>
+          <h1>My Dispensary Cart</h1>
+          <p>Review quantities, apply patient promo codes, and complete sealed courier checkout.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="index.html#catalog" class="btn btn-glass btn-sm">Continue Shopping</a>
+          <button type="button" id="clearCartBtn" class="btn btn-rx btn-sm">Clear Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="cartRxAlert" class="form-alert error" style="display:none;">
+      <strong>Prescription Verification Required:</strong> Your cart contains at least one Rx-only medicine. Enter your clinic prescription ID or prescribing physician name during checkout so our pharmacist can verify before dispatch.
+    </div>
+
+    <div class="cart-layout">
+      <!-- Left: Cart Items List -->
+      <section class="glass-panel" style="padding:24px 28px;">
+        <h2 style="margin:0 0 12px; font-size:1.2rem;">Selected Items</h2>
+        <div id="cartItemsContainer"></div>
+      </section>
+
+      <!-- Right: Summary & Checkout Form -->
+      <aside class="glass-panel" style="padding:26px;">
+        <h2 style="margin:0 0 16px; font-size:1.2rem;">Order Summary</h2>
+
+        <div style="display:flex; gap:8px; margin-bottom:18px;">
+          <input type="text" id="promoCodeInput" class="form-control" placeholder="Promo code (try HEALIX10)">
+          <button type="button" id="applyPromoBtn" class="btn btn-glass btn-sm">Apply</button>
+        </div>
+
+        <div class="summary-line"><span>Subtotal</span><span id="summarySubtotal">0 VND</span></div>
+        <div class="summary-line"><span>Estimated VAT</span><span id="summaryVat">0 VND</span></div>
+        <div class="summary-line"><span>Promo Discount</span><span id="summaryDiscount" style="color:var(--emerald);">0 VND</span></div>
+        <div class="summary-line"><span>Cold-Chain Courier</span><span id="summaryShipping">0 VND</span></div>
+        <div class="summary-line total"><span>Total Payable</span><span id="summaryTotal">0 VND</span></div>
+        <div id="summaryUsd" style="text-align:right; font-size:0.82rem; color:var(--ink-muted); margin-bottom:20px;">Approx. $0.00</div>
+
+        <hr style="border:none; border-top:1px solid rgba(148,163,184,0.22); margin:18px 0;">
+
+        <h3 style="margin:0 0 12px; font-size:1.05rem;">Delivery &amp; Rx Details</h3>
+        <div id="checkoutAlert" class="form-alert"></div>
+        <form id="checkoutForm" novalidate>
+          <div class="form-group">
+            <label for="checkoutName">Recipient Full Name</label>
+            <input type="text" id="checkoutName" class="form-control" placeholder="e.g. Hannah Nguyen" required>
+          </div>
+          <div class="form-group">
+            <label for="checkoutPhone">Delivery Phone Number</label>
+            <input type="tel" id="checkoutPhone" class="form-control" placeholder="+84 901 234 567" required>
+          </div>
+          <div class="form-group">
+            <label for="checkoutAddress">Street Address</label>
+            <input type="text" id="checkoutAddress" class="form-control" placeholder="Apartment, street, district, city" required>
+          </div>
+          <div class="form-group">
+            <label for="checkoutRxCode">Prescription Reference (required if ordering Rx items)</label>
+            <input type="text" id="checkoutRxCode" class="form-control" placeholder="e.g. FV-RX-2026-884">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Confirm &amp; Place Order</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+      <span>&copy; 2026 Healix · Leaf Health · Powered by <code>js/cart.js</code></span>
+      <span>Free courier delivery on orders over 500,000 VND.</span>
+    </div>
+  </footer>
+
+  <script src="./js/products-data.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/cart.js"></script>
+</body>
+</html>
